@@ -3,7 +3,7 @@
 // Distributed under the Boost Software License, Version 1.0.
 // https://www.boost.org/LICENSE_1_0.txt
 // https://www.geometrictools.com/License/Boost/LICENSE_1_0.txt
-// File Version: 8.0.2026.12.05
+// File Version: 8.0.2026.12.13
 
 #pragma once
 
@@ -1136,7 +1136,8 @@ namespace gte
     template <typename UInteger>
     inline int32_t isign(BSRational<UInteger> const& x)
     {
-        return isign((double)x);
+        // Do not convert to 'double', which rounds tiny nonzero values to 0.
+        return x.GetSign();
     }
 
     template <typename UInteger>
@@ -1148,7 +1149,7 @@ namespace gte
     template <typename UInteger>
     inline BSRational<UInteger> sign(BSRational<UInteger> const& x)
     {
-        return (BSRational<UInteger>)sign((double)x);
+        return BSRational<UInteger>(x.GetSign());
     }
 
     template <typename UInteger>
